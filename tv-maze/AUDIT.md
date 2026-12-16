@@ -36,6 +36,7 @@ No secrets, no tracked caches or environments, and `.gitignore` rules work for a
 ## Re-check before submission (2026-12-16)
 Checked for the `tv-maze/` folder: tracked files and Git status, key patterns in tracked files and in the folder's Git history, whether `.env`, `profile.json` or `secrets.toml` were ever tracked, email addresses in tracked files, `.gitignore` rules and the README sections.
 
-- **Confirmed issue:** `.streamlit/secrets.toml`, the file in which Streamlit stores local secrets, was not covered by `.gitignore`. It had never been created in Git or committed, so nothing was exposed.
-- **Action needed:** yes. I added the rule to the root `.gitignore`.
+- **Confirmed issue:** `.streamlit/secrets.toml`, the file in which Streamlit stores local secrets, was only ignored in the repository root: the existing rule `.streamlit/secrets.toml` did not match inside project folders. No such file had ever been committed, so nothing was exposed.
+- **Action needed:** yes. I changed the rule in the root `.gitignore` to `**/.streamlit/secrets.toml`, which matches in every folder.
 - **Checked again:** `git check-ignore` confirms that `tv-maze/.streamlit/secrets.toml` is now ignored. No other issues were found by these checks.
+- **Later change:** after a peer review, the setup instructions in `tv-maze/README.md` were extended to macOS/Linux. Documentation only, no new files, secrets or dependencies.

@@ -42,7 +42,7 @@ Both use the same API module `tvmaze.py`.
 
 ## Technologies
 
-Python 3, [Flask](https://flask.palletsprojects.com/), [requests](https://requests.readthedocs.io/), HTML (Jinja2 templates), CSS. No JavaScript is needed. No database. Responses are cached in memory with `functools.lru_cache` to avoid repeated calls.
+Python 3, [Flask](https://flask.palletsprojects.com/), [requests](https://requests.readthedocs.io/), [Streamlit](https://streamlit.io/), HTML (Jinja2 templates), CSS. The Flask version needs no JavaScript and the Streamlit version is written in Python only. No database. Responses are cached in memory with `functools.lru_cache` to avoid repeated calls.
 
 ## Project structure
 
@@ -98,7 +98,7 @@ Because only one page is used, recommendations come from shows with nearby IDs (
 ## Installation and execution
 
 **Streamlit version:**
-```powershell
+```bash
 pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
@@ -106,11 +106,11 @@ Opens at <http://localhost:8501>.
 
 **Flask version:**
 
-Requires Python 3. From the project folder (Windows PowerShell):
+Requires Python 3. From the project folder (Windows, macOS or Linux):
 
-```powershell
+```bash
 python -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\activate        # Windows (macOS/Linux: source .venv/bin/activate)
 pip install -r requirements.txt
 python app.py
 ```
@@ -122,6 +122,7 @@ Terminal version: `python main.py`
 ### VS Code: "Import requests could not be resolved"
 
 VS Code is using a different Python than the one with the packages. Press `Ctrl+Shift+P` -> **Python: Select Interpreter** -> choose `.\.venv\Scripts\python.exe`, then run **Developer: Reload Window** if needed.
+
 ## Development Progress
 
 | Version | What was added |

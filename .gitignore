@@ -1,6 +1,6 @@
 # Secrets and personal data
 .env
-.streamlit/secrets.toml
+**/.streamlit/secrets.toml
 profile.json
 profile_*.json
 
@@ -17,7 +17,3 @@ job-scraper/applications/
 # Editor / OS
 .vscode/
 .DS_Store
-
-# Streamlit local secrets
-.streamlit/secrets.toml
-**/.streamlit/secrets.toml
