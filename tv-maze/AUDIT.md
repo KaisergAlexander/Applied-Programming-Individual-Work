@@ -3,7 +3,7 @@
 Date: 2026-11-19 · Scope: the `tv-maze/` folder and the repository's Git state · Assistant: Claude Code (Anthropic)
 
 ## How the audit was run
-I ran the course audit prompt (publication audit for a public GitHub repository) with Claude Code. The audit itself was read-only: it inspected files, Git status, tracked files and Git history, did not print secret values, did not execute project code and did not commit or push. I then reviewed the findings, decided which needed action, fixed them and ran the audit again.
+I audited this project with Claude Code, following the checklist of the course audit prompt (publication audit for a public GitHub repository). The audit on 2026-11-19 was run from the repository root; the checks were repeated for this folder on 2026-12-16 (see the last section). The checks were read-only, did not print secret values and did not execute project code. I then reviewed the findings, decided which needed action, fixed them and checked again.
 
 ## What was checked
 - Secrets and credentials: pattern search in all tracked files and in the full Git history. This project needs no API key.
@@ -32,3 +32,10 @@ No secrets, no tracked caches or environments, and `.gitignore` rules work for a
 - The audit assistant did not run the code, so the setup instructions were checked by reading, not by a fresh install.
 - The behaviour depends on the public TVmaze API, which I do not control and which was not audited.
 - A pattern search cannot prove that no secret exists.
+
+## Re-check before submission (2026-12-16)
+Checked for the `tv-maze/` folder: tracked files and Git status, key patterns in tracked files and in the folder's Git history, whether `.env`, `profile.json` or `secrets.toml` were ever tracked, email addresses in tracked files, `.gitignore` rules and the README sections.
+
+- **Confirmed issue:** `.streamlit/secrets.toml`, the file in which Streamlit stores local secrets, was not covered by `.gitignore`. It had never been created in Git or committed, so nothing was exposed.
+- **Action needed:** yes. I added the rule to the root `.gitignore`.
+- **Checked again:** `git check-ignore` confirms that `tv-maze/.streamlit/secrets.toml` is now ignored. No other issues were found by these checks.

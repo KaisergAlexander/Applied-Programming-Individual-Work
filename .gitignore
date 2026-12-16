@@ -17,3 +17,7 @@ job-scraper/applications/
 # Editor / OS
 .vscode/
 .DS_Store
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+**/.streamlit/secrets.toml
